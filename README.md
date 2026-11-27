@@ -112,43 +112,55 @@ En la seccion **PWM MAIN**:
 
 1. **Conexion a Red WiFi**: Conectar las Raspberry Pi 3B (RPi3B) de los ASVs y una computadora base a una red WiFi comun.
 
-2. **Configuracion y Ejecucion en cada ASV**:
-   - **2.1**: Abrir una ventana CMD en la computadora base.
-   - **2.2**: Establecer una conexion SSH ejecutando el comando:
+2. **Uso del dron con el control remoto**:
+   - **2.1**: Por seguridad, es primordial el uso del control remoto para la activacion del modo autonomo (mas abajo llamado `"Offboard"`) del dron. Se debe tener el mando siempre cerca para desactivar el modo autonomo (o incluso desactivar el dron) en caso de presentarse peligro de colision.
+   - **2.2**: El joystick izquierdo regula la consigna de empuje frontal: llevar la perilla hacia arriba envia un comando de empuje al frente y viceversa.
+   - **2.3**: El joystick derecho regula la consigna de giro en eje de *yaw*: llevar la perilla hacia la izquierda envia un comando de giro hacia la izquierda y viceversa.
+   - **2.4**: La perilla superior derecha controla el armaje del dron: llevarla hacia delante del mando arma el dron y viceversa.
+   - **2.5**: La perilla frontal derecha controla el modo del dron:
+     - **2.5a**: Llevarla hacia arriba establece el dron en modo **`Manual`**, con lo que las consignas de empuje y giro de motores vienen directamente de los joysticks del control remoto.
+     - **2.5b**: Llevarla hacia el medio establece el modo **`Position`**, con lo que desde el control remoto ahora se envian consignas de velocidad frontal y velocidad angular de rotacion.
+     - **2.5c**: Llevarla hacia abajo establece el modo **`Offboard`**, con lo que el dron espera recibir consignas de posicion desde la RPi.
+   - **2.6**: Para utilizar el modo **`Offboard`**, el bote debe estar previamente Armado y en el modo **`Manual`** o **`Position`**. Debe recibir consignas de posicion a una velocidad de al menos `2 Hz`. Previamente se debe ejecutar un script desde la RPi para habilitar el envio de consignas.
+   - **2.7**: Al encender el control remoto, el joystick derecho debe estar abajo para que el mismo no este generando pitidos continuos.
+
+3. **Configuracion y Ejecucion en cada ASV**:
+   - **3.1**: Abrir una ventana CMD en la computadora base.
+   - **3.2**: Establecer una conexion SSH ejecutando el comando:
      ```bash
      ssh admin@10.74.206.10
      ```
      *(Reemplazar los numeros de la direccion IP segun corresponda a cada ASV)*.
-   - **2.3**: Una vez establecida la conexion, ejecutar:
+   - **3.3**: Una vez establecida la conexion, ejecutar:
      ```bash
      cd codigos_asv
      ```
      para dirigirse a la carpeta con los archivos de prueba.
-   - **2.4**: Ejecutar el siguiente comando para iniciar el entorno virtual en Python:
+   - **3.4**: Ejecutar el siguiente comando para iniciar el entorno virtual en Python:
      ```bash
      python3 -m venv env
      ```
-   - **2.5**: Ejecutar el comando para activar dicho entorno virtual:
+   - **3.5**: Ejecutar el comando para activar dicho entorno virtual:
      ```bash
      source env/bin/activate
      ```
-   - **2.6**: Ejecutar el script principal para que el ASV quede listo para recibir comandos de la base:
+   - **3.6**: Ejecutar el script principal para que el ASV quede listo para recibir comandos de la base:
      ```bash
      python3 asv_code.py
      ```
-   - **2.7**: Una vez terminadas las pruebas, presionar `Ctrl+C` para finalizar el programa.
-   - **2.8**: En caso de editar una copia del archivo `asv_code.py` desde la base para luego enviarla al ASV, ejecutar:
+   - **3.7**: Una vez terminadas las pruebas, presionar `Ctrl+C` para finalizar el programa.
+   - **3.8**: En caso de editar una copia del archivo `asv_code.py` desde la base para luego enviarla al ASV, ejecutar:
      ```bash
      scp C:\{UBICACION_DE_TU_ARCHIVO}\asv_code.py admin@10.74.206.10:codigos_asv
      ```
-   - **2.9**: Para apagar la RPi3B de forma segura, ejecutar:
+   - **3.9**: Para apagar la RPi3B de forma segura, ejecutar:
      ```bash
      sudo shutdown -h now
      ```
 
-3. **Configuracion de Telemetria en la Base**: En la computadora base, conectar e identificar el puerto COM del modulo de telemetria para cada ASV.
+4. **Configuracion de Telemetria en la Base**: En la computadora base, conectar e identificar el puerto COM del modulo de telemetria para cada ASV.
 
-4. **Configuracion y Ejecucion del Codigo Base**: Abrir el codigo `base_code.py` en dicha computadora y definir los puntos a recorrer por cada ASV en coordenadas NED. Se debe incluir el angulo de Yaw inicial de los botes, el cual corresponde a la orientacion inicial de los botes apuntando al lago.
+5. **Configuracion y Ejecucion del Codigo Base**: Abrir el codigo `base_code.py` en dicha computadora y definir los puntos a recorrer por cada ASV en coordenadas NED. Se debe incluir el angulo de Yaw inicial de los botes, el cual corresponde a la orientacion inicial de los botes apuntando al lago.
 
 ---
 
@@ -158,33 +170,3 @@ En la seccion **PWM MAIN**:
 Todos los scripts estan desarrollados en Python y requieren la libreria **`pymavlink`**:
 ```bash
 pip install pymavlink
-```
-
-### 1. Codigos Principales de Operacion
-
-- **`asv_code.py`**: Es el codigo que se debe copiar en cada ASV. Debe ejecutarse antes de ejecutar el codigo `base_code.py` en la computadora de la base.
-- **`base_code.py`**: Es el codigo a ejecutar en la computadora base. Se deben definir los diferentes puntos de "waypoints" en coordenadas NED con respecto a los ASV estando en su lugar de origen en el lago con sus frentes apuntando al lago. Antes de ejecutarlo, se deben definir bien los puertos seriales asignados a sus modulos de telemetria.
-
-### 2. Lectura de Datos de Telemetria (`mavlink_nedread_threaded_test.py`)
-Muestra en tiempo real el angulo de *yaw*, la posicion relativa ($X$, $Y$) y el voltaje de la bateria.
-
-**Asignacion de Puerto Serial (Linea 12):**
-- **Windows**:
-  ```python
-  UAV_PORT = 'COMX'  # Reemplazar 'X' por el numero de puerto COM asignado
-  ```
-- **Raspberry Pi** (conexion del puerto TELEM2 de Pvvvixhawk al puerto Serial0):
-  ```python
-  UAV_PORT = '/dev/serial0'
-  ```
-
-### 3. Control de Navegacion Offboard (`mavlink_offboardcontrol_test.py`)
-Permite enviar comandos de movimiento al bote autonomo.
-- Se definen las coordenadas $X$ e $Y$ relativas a la posicion del bote en la orilla.
-- **Obtencion de referencias iniciales**: Los valores `yaw0`, `x0_ned` e `y0_ned` se determinan ejecutando primero el script `mavlink_nedread_threaded_test.py` con el bote ubicado en la bahia apuntando hacia el lago.
-- **Permanencia**: Se puede modificar el parametro `UAV_DRIVE_INTERVAL` para variar el tiempo de posicion sostenida en un punto.
-- Cambiar el modo del autopiloto a **`Offboard`** tras iniciar la ejecucion.
-
-### 4. Verificacion de Comunicacion Serial (`serial_read.py` / `serial_write.py`)
-Scripts disenados para validar la transmision de datos a traves de los modulos de telemetria.
-- *Procedimiento*: Desconectar el modulo de telemetria del autopiloto y conectarlo directamente a la Raspberry Pi mediante un cable USB.
