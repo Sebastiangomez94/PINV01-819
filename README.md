@@ -7,6 +7,7 @@ Este documento contiene las instrucciones y la guia explicativa para los diferen
 ## 📋 Estructura del Repositorio y Archivos Relevantes
 
 - **`Informe_1.pdf`**: Documento de lectura previa recomendada donde se detallan todos los cambios de hardware realizados en los botes autonomos (ASV).
+- **`Informe_2.pdf`**: Documento que presenta una serie de cambios en los vehículos, posteriores a lo presentado en el **`Informe_1.pdf`** así como los resultados de una serie de pruebas realizadas en el Lago Ypacaraí el día 11 de Noviembre del 2026.
 - **`Disenos 3D.rar`**: Contiene los archivos de modelado 3D de las piezas disenadas para el proyecto.
   - **Archivos editables (`.sdlprt`, `.sdlasm`)**: Requieren el software **SolidWorks 2019** o posterior.
   - **Archivos de lectura/impresion (`.stl`)**: Para impresion directa en caso de no disponer de SolidWorks.
