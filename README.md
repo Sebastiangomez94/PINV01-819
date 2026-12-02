@@ -8,7 +8,8 @@ Este documento contiene las instrucciones y la guia explicativa para los diferen
 
 - **`Informe_1.pdf`**: Documento de lectura previa recomendada donde se detallan todos los cambios de hardware realizados en los botes autonomos (ASV).
 - **`Informe_2.pdf`**: Documento que presenta una serie de cambios en los vehículos, posteriores a lo presentado en el **`Informe_1.pdf`** así como los resultados de una serie de pruebas realizadas en el Lago Ypacaraí el día 11 de Noviembre del 2026.
-- - **`Manual del Usuario.pdf`**: Documento que contiene toda informacion necesaria para la utilizacion de los ASVs. Basada en este archivo  **`README.md`**
+- **`Manual del Usuario.pdf`**: Documento que contiene toda informacion necesaria para la utilizacion de los ASVs. Basada en este archivo  **`README.md`**
+- **`Presentacion_PIN01_819_01_12_26`**: Documento que contiene una presentación realizada en el Auditorio Enzo Debernardi en la Facultad de Ingeniería de la Universidad Nacional de Asunción el día 01 de Diciembre del 2026.
 - **`Disenos 3D.rar`**: Contiene los archivos de modelado 3D de las piezas disenadas para el proyecto.
   - **Archivos editables (`.sdlprt`, `.sdlasm`)**: Requieren el software **SolidWorks 2019** o posterior.
   - **Archivos de lectura/impresion (`.stl`)**: Para impresion directa en caso de no disponer de SolidWorks.
